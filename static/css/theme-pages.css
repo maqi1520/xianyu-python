@@ -1,0 +1,114 @@
+:root {
+  --primary-color: #d97757;
+  --primary-hover: #c96a4b;
+  --primary-light: #f4e3db;
+  --secondary-color: #87867f;
+  --success-color: #788c5d;
+  --danger-color: #b04a4a;
+  --warning-color: #c78e3f;
+  --light-color: #faf9f5;
+  --dark-color: #141413;
+  --border-color: #d1cfc5;
+  --surface-0: #faf9f5;
+  --surface-1: #ffffff;
+  --surface-2: #f0eee6;
+  --text-1: #141413;
+  --text-2: #3d3d3a;
+  --text-3: #87867f;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
+  --shadow-md: 0 4px 10px rgba(20, 20, 19, 0.08);
+  --focus-ring: 0 0 0 3px rgba(217, 119, 87, 0.18);
+}
+
+body {
+  background: var(--surface-0) !important;
+  color: var(--text-1);
+  font-family:
+    "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.navbar,
+.navbar.bg-dark {
+  background: var(--dark-color) !important;
+}
+
+.admin-header {
+  background: var(--surface-1) !important;
+  color: var(--text-1) !important;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.5rem !important;
+}
+
+.card-header,
+.login-header,
+.register-header {
+  background: var(--surface-1) !important;
+  color: var(--text-1) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.stats-card,
+.data-stats {
+  background: var(--primary-light) !important;
+  color: var(--primary-hover) !important;
+}
+
+.btn {
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.btn-primary,
+.btn-login,
+.btn-register {
+  background: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.btn-primary:hover,
+.btn-login:hover,
+.btn-register:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+
+.btn-danger-custom {
+  background: var(--danger-color) !important;
+  border-color: var(--danger-color) !important;
+  color: #fff !important;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: var(--focus-ring);
+}
+
+.table th {
+  background: var(--surface-2) !important;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table-container {
+  border-color: var(--border-color) !important;
+}
+
+.table-info {
+  background: var(--surface-2) !important;
+  border-left: 4px solid var(--primary-color) !important;
+}
+
+.tag {
+  background: var(--surface-2) !important;
+  color: var(--text-2) !important;
+}

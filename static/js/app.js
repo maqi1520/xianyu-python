@@ -4208,102 +4208,8 @@ async function deleteDeliveryRule(ruleId) {
 
 // ==================== 系统设置功能 ====================
 
-// 主题颜色映射
-const themeColors = {
-    blue: '#4f46e5',
-    green: '#10b981',
-    purple: '#8b5cf6',
-    red: '#ef4444',
-    orange: '#f59e0b'
-};
-
-// 加载用户设置
-async function loadUserSettings() {
-    try {
-    const response = await fetch(`${apiBase}/user-settings`, {
-        headers: {
-        'Authorization': `Bearer ${authToken}`
-        }
-    });
-
-    if (response.ok) {
-        const settings = await response.json();
-
-        // 设置主题颜色
-        if (settings.theme_color && settings.theme_color.value) {
-        document.getElementById('themeColor').value = settings.theme_color.value;
-        applyThemeColor(settings.theme_color.value);
-        }
-    }
-    } catch (error) {
-    console.error('加载用户设置失败:', error);
-    }
-}
-
-// 应用主题颜色
-function applyThemeColor(colorName) {
-    const color = themeColors[colorName];
-    if (color) {
-    document.documentElement.style.setProperty('--primary-color', color);
-
-    // 计算hover颜色（稍微深一点）
-    const hoverColor = adjustBrightness(color, -20);
-    document.documentElement.style.setProperty('--primary-hover', hoverColor);
-
-    // 计算浅色版本（用于某些UI元素）
-    const lightColor = adjustBrightness(color, 10);
-    document.documentElement.style.setProperty('--primary-light', lightColor);
-    }
-}
-
-// 调整颜色亮度
-function adjustBrightness(hex, percent) {
-    const num = parseInt(hex.replace("#", ""), 16);
-    const amt = Math.round(2.55 * percent);
-    const R = (num >> 16) + amt;
-    const G = (num >> 8 & 0x00FF) + amt;
-    const B = (num & 0x0000FF) + amt;
-    return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
-    (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
-    (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
-}
-
-// 主题表单提交处理
+// 系统设置表单提交处理
 document.addEventListener('DOMContentLoaded', function() {
-    const themeForm = document.getElementById('themeForm');
-    if (themeForm) {
-    themeForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
-
-        const selectedColor = document.getElementById('themeColor').value;
-
-        try {
-        const response = await fetch(`${apiBase}/user-settings/theme_color`, {
-            method: 'PUT',
-            headers: {
-            'Authorization': `Bearer ${authToken}`,
-            'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-            value: selectedColor,
-            description: '主题颜色'
-            })
-        });
-
-        if (response.ok) {
-            applyThemeColor(selectedColor);
-            showToast('主题颜色应用成功', 'success');
-        } else {
-            const error = await response.text();
-            showToast(`主题设置失败: ${error}`, 'danger');
-        }
-        } catch (error) {
-        console.error('主题设置失败:', error);
-        showToast('主题设置失败', 'danger');
-        }
-    });
-    }
-
     // 密码表单提交处理
     const passwordForm = document.getElementById('passwordForm');
     if (passwordForm) {
@@ -4361,8 +4267,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     }
 
-    // 页面加载时加载用户设置
-    loadUserSettings();
 });
 
 // ==================== 备份管理功能 ====================
